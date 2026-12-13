@@ -59,18 +59,12 @@
     <section class="hero">
       <div class="pill" id="rel-pill">&#9679; Offline Android App &middot; Live Release &middot; No Sign-In</div>
       <h1>Viewer Vault</h1>
-      <p class="lead">Grade 12 Matric past question papers, memos, and formula sheets. Install the APK, then download individual <code>.omp</code> / PDF files, one full subject, or everything at once.</p>
+      <p class="lead">Grade 12 Matric past question papers, memos, and formula sheets. Install the APK, then download only the subject files you need.</p>
 
-      <div class="top-grid">
-        <a class="btn-apk" id="apk-btn" href="https://github.com/Harold-mamabolo/Viewer-vault/releases/latest/download/Viewer.Vault.apk">
-          <strong>1. Download App (APK)</strong>
-          <span id="apk-meta">Viewer.Vault.apk &middot; 68.6 MB</span>
-        </a>
-        <button type="button" class="btn-apk" id="all-btn" style="border:0;cursor:pointer;background:linear-gradient(135deg,#2563eb,#1d4ed8);box-shadow:0 6px 20px rgba(37,99,235,.25)" onclick="downloadEverything(this)">
-          <strong>Download All Files</strong>
-          <span id="all-meta">App + All Subjects (78 files)</span>
-        </button>
-      </div>
+      <a class="btn-apk" style="margin-bottom:16px" id="apk-btn" href="https://github.com/Harold-mamabolo/Viewer-vault/releases/latest/download/Viewer.Vault.apk">
+        <strong>1. Download App (APK)</strong>
+        <span id="apk-meta">Viewer.Vault.apk &middot; 68.6 MB</span>
+      </a>
 
       <input class="filter-inp" id="flt" type="search" placeholder="2. Search papers by subject, year, or term (e.g. 2025, term 2, math)..." oninput="filterPapers(this.value)">
       <div id="subjects-root" class="mut">Loading available papers from GitHub Release...</div>
@@ -80,7 +74,7 @@
       <h2>How to Use on Android</h2>
       <ol class="steps">
         <li>Tap <strong>Download App (APK)</strong> and install <code>Viewer.Vault.apk</code>.</li>
-        <li>Expand any subject and tap <strong>Download</strong> on individual files, tap <strong>Download All</strong> on a subject, or tap <strong>Download All Files</strong> above (tap <em>Allow</em> if your browser asks to allow multiple downloads).</li>
+        <li>Expand any subject and tap <strong>Download</strong> on individual files, or tap <strong>Download All</strong> for that subject (tap <em>Allow</em> if your browser asks to allow multiple downloads).</li>
         <li>In your phone's File Manager, move the downloaded files out of <code>Downloads/</code> into this exact structure on Internal Storage, then open <strong>Viewer Vault</strong>:</li>
       </ol>
       <pre class="tree">Internal Storage/
@@ -148,9 +142,6 @@ async function loadRelease() {
       document.getElementById('apk-btn').href = apk.browser_download_url;
       document.getElementById('apk-meta').textContent = `${apk.name} · ${fmtSize(apk.size)}`;
     }
-    const allTotal = assets.reduce((s, a) => s + a.size, 0);
-    _allTotalStr = fmtSize(allTotal);
-    document.getElementById('all-meta').textContent = `App + All Subjects (${assets.length} files · ${_allTotalStr})`;
     const files = assets.filter(a => !a.name.toLowerCase().endsWith('.apk'));
     const used = new Set();
     const groups = [];
@@ -186,35 +177,6 @@ async function loadRelease() {
   } catch (e) {
     root.innerHTML = `Could not load live file list. <a style="color:#60a5fa" href="https://github.com/Harold-mamabolo/Viewer-vault/releases/latest">Open Release Files &rarr;</a>`;
   }
-}
-
-let _cancelAll = false;
-let _allTotalStr = '~1.5 GB';
-async function downloadEverything(btn) {
-  const urls = [document.getElementById('apk-btn').href, ...Array.from(document.querySelectorAll('#subjects-root a.dl-btn')).map(a => a.href)];
-  const meta = document.getElementById('all-meta');
-  if (btn.dataset.running === '1') {
-    _cancelAll = true;
-    return;
-  }
-  if (!confirm(`Download all ${urls.length} files (${_allTotalStr})? Make sure you have enough storage/data.`)) return;
-  _cancelAll = false;
-  btn.dataset.running = '1';
-  const origMeta = meta.textContent;
-  for (let i = 0; i < urls.length; i++) {
-    if (_cancelAll) break;
-    meta.textContent = `Downloading ${i + 1}/${urls.length} (tap to stop)...`;
-    const a = document.createElement('a');
-    a.href = urls[i];
-    a.download = '';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    if (i < urls.length - 1) await new Promise(r => setTimeout(r, 1200));
-  }
-  btn.dataset.running = '0';
-  meta.textContent = _cancelAll ? 'Stopped' : `Started all ${urls.length} files ✓`;
-  setTimeout(() => { meta.textContent = origMeta; }, 4000);
 }
 
 async function downloadAll(btn, gid) {
