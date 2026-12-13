@@ -65,8 +65,8 @@
       <h2>How to Use on Android (No Unzipping)</h2>
       <ol class="steps">
         <li>Install <code>Viewer.Vault.apk</code> using the green button above.</li>
-        <li>Expand any subject and tap <strong>Download</strong> on the exact <code>.omp</code> or <code>.PDF</code> files you want.</li>
-        <li>Place the downloaded files inside your <code>ViewerVault</code> folder on phone storage, then open <strong>Viewer Vault</strong>.</li>
+        <li>Expand any subject and tap <strong>Download</strong> on the <code>.omp</code> files you want, and copy them into <code>ViewerVault/</code> on your phone storage.</li>
+        <li>For formula sheets, download <code>FormulaSheets.zip</code> (extracts to <code>FormulaSheets/</code>) or the PDFs, and place the <code>FormulaSheets</code> folder inside <code>ViewerVault/</code> (<code>ViewerVault/FormulaSheets/</code>).</li>
       </ol>
     </section>
 
@@ -88,8 +88,9 @@
 <script>
 const API = 'https://api.github.com/repos/Harold-mamabolo/Viewer-vault/releases/latest';
 const SUBJECTS = [
-  { id: 'math', title: 'Mathematics', icon: '&#128208;', match: n => n.toLowerCase().startsWith('mathematics') },
-  { id: 'phys', title: 'Physical Sciences', icon: '&#9883;&#65039;', match: n => n.toLowerCase().startsWith('physical_sciences') },
+  { id: 'fs',   title: 'FormulaSheets', icon: '&#128194;', match: n => n.toLowerCase().endsWith('.pdf') || n === 'FormulaSheets.zip' },
+  { id: 'math', title: 'Mathematics', icon: '&#128208;', match: n => n.toLowerCase().startsWith('mathematics') && n.toLowerCase().endsWith('.omp') },
+  { id: 'phys', title: 'Physical Sciences', icon: '&#9883;&#65039;', match: n => n.toLowerCase().startsWith('physical_sciences') && n.toLowerCase().endsWith('.omp') },
   { id: 'life', title: 'Life Sciences', icon: '&#129516;', match: n => n.toLowerCase().startsWith('life_sciences') },
   { id: 'geog', title: 'Geography', icon: '&#127757;', match: n => n.toLowerCase().startsWith('geography') },
   { id: 'eng',  title: 'English FAL', icon: '&#128214;', match: n => n.toLowerCase().startsWith('english_fal') },
@@ -104,7 +105,8 @@ function fmtSize(bytes) {
   return mb < 1 ? `${Math.round(bytes / 1024)} KB` : `${mb.toFixed(1)} MB`;
 }
 function prettyName(name) {
-  if (name.toLowerCase().endsWith('.pdf')) return 'Formula Sheet (PDF)';
+  if (name === 'FormulaSheets.zip') return 'FormulaSheets Folder (.zip)';
+  if (name.toLowerCase().endsWith('.pdf')) return name.replace(/_/g, ' ').replace(/\.pdf$/i, ' Formula Sheet (PDF)');
   const m = name.match(/(\d{4})[_\s]*(TERM\d+)/i);
   if (m) return `${m[1]} &middot; ${m[2].replace(/term/i, 'Term ')}`;
   return name;
