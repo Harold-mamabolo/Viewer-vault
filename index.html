@@ -5,60 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viewer Vault v2.0 — Grade 12 Matric Past Papers &amp; App</title>
 <style>
-  :root { --bg:#0d1117; --card:#161b22; --fg:#e6edf3; --mut:#8b949e; --acc:#2f81f7; --ok:#238636; --bdr:#30363d; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); display:flex; min-height:100vh; align-items:center; justify-content:center; padding:20px; }
-  .card { max-width:600px; width:100%; background:var(--card); border:1px solid var(--bdr); border-radius:14px; padding:26px; box-shadow:0 8px 30px rgba(0,0,0,.35); }
-  .tag { display:inline-block; font-size:12px; font-weight:600; color:#7ee787; background:#0f2e1a; border:1px solid #1e6b3a; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
-  h1 { margin:0 0 8px; font-size:25px; }
-  p.sub { margin:0 0 16px; color:var(--mut); line-height:1.5; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px; }
-  .chip { font-size:12px; background:#0d1117; border:1px solid var(--bdr); color:#c9d1d9; padding:4px 10px; border-radius:999px; }
-  .btn { display:block; width:100%; text-align:center; background:var(--ok); color:#fff; text-decoration:none; font-weight:600; font-size:16px; padding:13px 18px; border-radius:10px; margin-bottom:10px; }
-  .btn.sec { background:#21262d; border:1px solid var(--bdr); color:var(--fg); font-size:14px; padding:10px 16px; }
-  .btn:hover { filter:brightness(1.1); }
-  .steps { background:#0d1117; border:1px solid var(--bdr); border-radius:10px; padding:14px 18px; margin:16px 0; }
-  .steps h2 { margin:0 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); }
-  .steps ol { margin:0; padding-left:18px; line-height:1.7; font-size:14px; }
-  .contact { font-size:14px; color:var(--fg); background:#111d2e; border:1px solid #1f4e78; border-radius:10px; padding:12px 14px; }
-  .contact a { color:#58a6ff; font-weight:600; text-decoration:none; }
-  .foot { margin-top:16px; font-size:12px; color:var(--mut); text-align:center; }
+  :root {
+    --bg: #090d14;
+    --card: #121822;
+    --card2: #0d131c;
+    --fg: #eef3f9;
+    --mut: #94a3b8;
+    --acc: #3b82f6;
+    --ok: #16a34a;
+    --ok2: #22c55e;
+    --bdr: #222d3d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(circle at top center, #142238 0%, var(--bg) 58%);
+    color: var(--fg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .wrap { max-width: 680px; width: 100%; display: flex; flex-direction: column; gap: 16px; }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--bdr);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600;
+    color: #86efac; background: rgba(22, 163, 74, .14);
+    border: 1px solid rgba(34, 197, 94, .35);
+    padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; }
+  p.lead { margin: 0 0 18px; color: var(--mut); line-height: 1.55; font-size: 15px; }
+  .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .dl-grid { grid-template-columns: 1fr; } }
+  .btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; text-decoration: none; border-radius: 12px;
+    padding: 14px 16px; transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn-apk { background: linear-gradient(135deg, var(--ok), #15803d); color: #fff; box-shadow: 0 6px 20px rgba(22, 163, 74, .28); }
+  .btn-files { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 6px 20px rgba(37, 99, 235, .25); }
+  .btn strong { font-size: 15px; margin-bottom: 2px; }
+  .btn span { font-size: 12px; opacity: .88; }
+  .sublink { display: block; text-align: center; color: var(--mut); font-size: 13px; text-decoration: none; margin-top: 6px; }
+  .sublink:hover { color: var(--fg); text-decoration: underline; }
+  .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin: 18px 0 4px; }
+  .subj {
+    background: var(--card2); border: 1px solid var(--bdr); border-radius: 10px;
+    padding: 9px 11px; font-size: 13px; font-weight: 500; color: #dbeafe;
+  }
+  .section {
+    background: var(--card); border: 1px solid var(--bdr); border-radius: 16px; padding: 20px 24px;
+  }
+  .section h2 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); }
+  .steps { margin: 0; padding-left: 20px; line-height: 1.75; font-size: 14px; color: #cbd5e1; }
+  .steps code { background: #090d14; border: 1px solid var(--bdr); padding: 1px 6px; border-radius: 6px; font-size: 12px; color: #93c5fd; }
+  .contact-box {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: linear-gradient(135deg, #111d2e, #15253a);
+    border: 1px solid #254b7a; border-radius: 16px; padding: 18px 22px;
+  }
+  .contact-box strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .contact-box span { font-size: 13px; color: var(--mut); }
+  .call-btn {
+    background: #eff6ff; color: #0f172a; font-weight: 700; text-decoration: none;
+    padding: 10px 16px; border-radius: 10px; font-size: 14px; white-space: nowrap;
+  }
+  .call-btn:hover { background: #fff; }
+  .foot { text-align: center; font-size: 12px; color: var(--mut); padding-top: 2px; }
+  .foot a { color: var(--mut); }
 </style>
 </head>
 <body>
-  <main class="card">
-    <div class="tag">Android APK + Offline Grade 12 Vault &middot; v2.0.0</div>
-    <h1>Viewer Vault</h1>
-    <p class="sub">Offline South African Grade 12 Matric past question papers, memos, and formula sheets bundled with the Android app. No GitHub account required to download.</p>
+  <div class="wrap">
+    <section class="hero">
+      <div class="pill">&#9679; Offline Android App &middot; v2.0.0 &middot; Free Download</div>
+      <h1>Viewer Vault</h1>
+      <p class="lead">South African Grade 12 Matric past question papers, memos, and formula sheets bundled for fast offline study. No GitHub sign-in required.</p>
 
-    <div class="chips">
-      <span class="chip">Mathematics</span>
-      <span class="chip">Physical Sciences</span>
-      <span class="chip">Life Sciences</span>
-      <span class="chip">Geography</span>
-      <span class="chip">English FAL</span>
-      <span class="chip">Sepedi</span>
-      <span class="chip">Formula Sheets (PDF)</span>
-    </div>
+      <div class="dl-grid">
+        <a class="btn btn-apk" href="https://github.com/Harold-mamabolo/Viewer-vault/releases/latest/download/Viewer.Vault.apk">
+          <strong>Download App (APK)</strong>
+          <span>Android Installer &middot; ~70 MB</span>
+        </a>
+        <a class="btn btn-files" href="https://github.com/Harold-mamabolo/Viewer-vault/releases/latest/download/VIEWER.VAULT.APPLICATION.zip">
+          <strong>Download App + Papers Pack</strong>
+          <span>Full Offline Bundle &middot; 1.48 GB (.zip)</span>
+        </a>
+      </div>
+      <a class="sublink" href="https://github.com/Harold-mamabolo/Viewer-vault/releases/latest">Open Release Page &amp; All Assets &rarr;</a>
 
-    <a class="btn" href="https://github.com/Harold-mamabolo/Viewer-vault/releases/latest">Download Viewer Vault v2.0.0 (1.48 GB)</a>
-    <a class="btn sec" href="https://github.com/Harold-mamabolo/Viewer-vault/releases">View Release Notes &amp; Files</a>
+      <div class="subjects">
+        <div class="subj">&#128208; Mathematics</div>
+        <div class="subj">&#9883;&#65039; Physical Sciences</div>
+        <div class="subj">&#129516; Life Sciences</div>
+        <div class="subj">&#127757; Geography</div>
+        <div class="subj">&#128214; English FAL</div>
+        <div class="subj">&#128483;&#65039; Sepedi</div>
+        <div class="subj">&#128196; Formula Sheets (PDF)</div>
+      </div>
+    </section>
 
-    <div class="steps">
+    <section class="section">
       <h2>How to Install on Android</h2>
-      <ol>
-        <li>Download <code>VIEWER.VAULT.APPLICATION.zip</code> from the release assets.</li>
-        <li>Extract the <code>.zip</code> on your phone (Android Files or ZArchiver).</li>
-        <li>Open and install <strong>Viewer Vault.apk</strong> (allow <em>Install unknown apps</em> if prompted).</li>
-        <li>Keep the extracted <strong>ViewerVault</strong> folder on your device storage so the app can load the papers offline.</li>
+      <ol class="steps">
+        <li>Tap <strong>Download App (APK)</strong> to install <code>Viewer.Vault.apk</code> directly (no unzipping needed for the app).</li>
+        <li>Download the <strong>Papers Pack (.zip)</strong> and extract it with Android Files or ZArchiver.</li>
+        <li>Keep the extracted <code>ViewerVault</code> folder on your phone storage so all papers &amp; memos open offline inside the app.</li>
       </ol>
-    </div>
+    </section>
 
-    <div class="contact">
-      <strong>After downloading:</strong> please call or WhatsApp <a href="tel:0763084571">0763084571</a>.
-    </div>
+    <section class="contact-box">
+      <div>
+        <strong>Need help or finished downloading?</strong>
+        <span>Please call or WhatsApp after downloading.</span>
+      </div>
+      <a class="call-btn" href="tel:0763084571">Call / WhatsApp: 0763084571</a>
+    </section>
 
-    <div class="foot">Viewer Vault v2.0.0 &middot; Direct public download via GitHub</div>
-  </main>
+    <div class="foot">
+      Viewer Vault v2.0.0 &middot; <a href="https://github.com/Harold-mamabolo/Viewer-vault/releases">Release Archive</a>
+    </div>
+  </div>
 </body>
 </html>
