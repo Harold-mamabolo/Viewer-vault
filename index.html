@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viewer Vault — Download</title>
+<title>Viewer Vault v2.0 — Grade 12 Matric Past Papers &amp; App</title>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --fg:#e6edf3; --mut:#8b949e; --acc:#2f81f7; --ok:#238636; --bdr:#30363d; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); display:flex; min-height:100vh; align-items:center; justify-content:center; padding:20px; }
-  .card { max-width:560px; width:100%; background:var(--card); border:1px solid var(--bdr); border-radius:14px; padding:28px; box-shadow:0 8px 30px rgba(0,0,0,.35); }
-  h1 { margin:0 0 8px; font-size:24px; }
-  p.sub { margin:0 0 20px; color:var(--mut); line-height:1.5; }
-  .btn { display:inline-block; width:100%; text-align:center; background:var(--ok); color:#fff; text-decoration:none; font-weight:600; font-size:16px; padding:13px 18px; border-radius:10px; margin-bottom:14px; }
+  .card { max-width:600px; width:100%; background:var(--card); border:1px solid var(--bdr); border-radius:14px; padding:26px; box-shadow:0 8px 30px rgba(0,0,0,.35); }
+  .tag { display:inline-block; font-size:12px; font-weight:600; color:#7ee787; background:#0f2e1a; border:1px solid #1e6b3a; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  h1 { margin:0 0 8px; font-size:25px; }
+  p.sub { margin:0 0 16px; color:var(--mut); line-height:1.5; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px; }
+  .chip { font-size:12px; background:#0d1117; border:1px solid var(--bdr); color:#c9d1d9; padding:4px 10px; border-radius:999px; }
+  .btn { display:block; width:100%; text-align:center; background:var(--ok); color:#fff; text-decoration:none; font-weight:600; font-size:16px; padding:13px 18px; border-radius:10px; margin-bottom:10px; }
+  .btn.sec { background:#21262d; border:1px solid var(--bdr); color:var(--fg); font-size:14px; padding:10px 16px; }
   .btn:hover { filter:brightness(1.1); }
   .steps { background:#0d1117; border:1px solid var(--bdr); border-radius:10px; padding:14px 18px; margin:16px 0; }
-  .steps h2 { margin:0 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); }
-  .steps ol { margin:0; padding-left:18px; line-height:1.7; }
+  .steps h2 { margin:0 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); }
+  .steps ol { margin:0; padding-left:18px; line-height:1.7; font-size:14px; }
   .contact { font-size:14px; color:var(--fg); background:#111d2e; border:1px solid #1f4e78; border-radius:10px; padding:12px 14px; }
   .contact a { color:#58a6ff; font-weight:600; text-decoration:none; }
   .foot { margin-top:16px; font-size:12px; color:var(--mut); text-align:center; }
@@ -23,17 +27,30 @@
 </head>
 <body>
   <main class="card">
-    <h1>Viewer Vault v2.0.0</h1>
-    <p class="sub">Download the latest Viewer Vault app and files directly. No GitHub account or sign-in required.</p>
+    <div class="tag">Android APK + Offline Grade 12 Vault &middot; v2.0.0</div>
+    <h1>Viewer Vault</h1>
+    <p class="sub">Offline South African Grade 12 Matric past question papers, memos, and formula sheets bundled with the Android app. No GitHub account required to download.</p>
 
-    <!-- To link directly to a specific file, change href to: https://github.com/Harold-mamabolo/Viewer-vault/releases/latest/download/YOUR_FILE.zip -->
-    <a class="btn" href="https://github.com/Harold-mamabolo/Viewer-vault/releases/latest">Download Latest Release</a>
+    <div class="chips">
+      <span class="chip">Mathematics</span>
+      <span class="chip">Physical Sciences</span>
+      <span class="chip">Life Sciences</span>
+      <span class="chip">Geography</span>
+      <span class="chip">English FAL</span>
+      <span class="chip">Sepedi</span>
+      <span class="chip">Formula Sheets (PDF)</span>
+    </div>
+
+    <a class="btn" href="https://github.com/Harold-mamabolo/Viewer-vault/releases/latest">Download Viewer Vault v2.0.0 (1.48 GB)</a>
+    <a class="btn sec" href="https://github.com/Harold-mamabolo/Viewer-vault/releases">View Release Notes &amp; Files</a>
 
     <div class="steps">
-      <h2>How to Install &amp; Run</h2>
+      <h2>How to Install on Android</h2>
       <ol>
-        <li>Click <strong>Download Latest Release</strong> above and download the file under <strong>Assets</strong>.</li>
-        <li>Extract the <code>.zip</code> folder (right-click &rarr; <em>Extract All</em>) or run the installer.</li>
+        <li>Download <code>VIEWER.VAULT.APPLICATION.zip</code> from the release assets.</li>
+        <li>Extract the <code>.zip</code> on your phone (Android Files or ZArchiver).</li>
+        <li>Open and install <strong>Viewer Vault.apk</strong> (allow <em>Install unknown apps</em> if prompted).</li>
+        <li>Keep the extracted <strong>ViewerVault</strong> folder on your device storage so the app can load the papers offline.</li>
       </ol>
     </div>
 
@@ -41,7 +58,7 @@
       <strong>After downloading:</strong> please call or WhatsApp <a href="tel:0763084571">0763084571</a>.
     </div>
 
-    <div class="foot">Hosted on GitHub Pages &middot; <a style="color:#8b949e" href="https://github.com/Harold-mamabolo/Viewer-vault/releases">All Releases</a></div>
+    <div class="foot">Viewer Vault v2.0.0 &middot; Direct public download via GitHub</div>
   </main>
 </body>
 </html>
